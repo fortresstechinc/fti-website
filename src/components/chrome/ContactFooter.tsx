@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { products } from "@/content/products";
+import { navProducts } from "@/content/nav-products";
 import { contact } from "@/content/site";
 import { ArrowButton } from "@/components/ui/ArrowButton";
 import { LegalLinks } from "./LegalLinks";
@@ -29,8 +29,8 @@ export function ContactFooter({ cta = true }: { cta?: boolean }) {
             </div>
             <div className={styles.col}>
               <p className={`label ${styles.head}`}>Products</p>
-              {products.map((p) => (
-                <Link key={p.slug} href={`/${p.slug}`}>
+              {navProducts.map((p) => (
+                <Link key={p.slug} href={p.href}>
                   {p.name}
                 </Link>
               ))}

@@ -1,0 +1,98 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 64px);
+  padding: clamp(72px, 8vw, 112px) var(--gutter);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.head h2 {
+  max-width: 16ch;
+}
+.head p {
+  max-width: 380px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair-strong);
+}
+
+.name {
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+.crane {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--r-panel);
+  background: rgb(255 255 255 / 0.42);
+}
+
+.eyebrow {
+  color: var(--slate);
+}
+
+.crane h2 {
+  max-width: 12ch;
+}
+
+.craneBody {
+  max-width: 52ch;
+  color: var(--ink-80);
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    gap: 32px;
+  }
+  .head {
+    align-items: flex-start;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .crane {
+    padding: 24px 20px;
+  }
+}

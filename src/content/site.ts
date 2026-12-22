@@ -155,8 +155,10 @@ export const homeNav = {
     { label: "Comparison", href: "#products", index: "01" },
     { label: "LUMEN", href: "/lumen", index: "02" },
     { label: "Anchor", href: "/anchor", index: "03" },
-    { label: "BOLT", href: "/bolt", index: "04" },
-    { label: "FIST", href: "/fist", index: "05" },
+    // CRANE has no home spotlight; the rail tracks the products section.
+    { label: "CRANE", href: "/crane", index: "04", section: "products" },
+    { label: "BOLT", href: "/bolt", index: "05" },
+    { label: "FIST", href: "/fist", index: "06" },
   ],
   about: [
     { label: "Careers", href: "#careers" },
