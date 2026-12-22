@@ -101,8 +101,8 @@ export const craneSpecs = {
   ],
   image: {
     src: "/media/crane/crane-top.png",
-    width: 904,
-    height: 990,
+    width: 935,
+    height: 924,
     alt: "CRANE top-down view of the airframe.",
   },
 } as const;
