@@ -21,7 +21,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 32px;
   margin: 0;
   padding: 0;
@@ -55,6 +55,30 @@
   text-decoration: underline;
 }
 
+.crane {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--r-panel);
+  background: rgb(255 255 255 / 0.42);
+}
+
+.eyebrow {
+  color: var(--slate);
+}
+
+.crane h2 {
+  max-width: 12ch;
+}
+
+.craneBody {
+  max-width: 52ch;
+  color: var(--ink-80);
+}
+
 @media (max-width: 900px) {
   .section {
     padding-top: 64px;
@@ -67,5 +91,8 @@
   .grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+  .crane {
+    padding: 24px 20px;
   }
 }

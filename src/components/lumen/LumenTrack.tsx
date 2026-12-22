@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/icons";
 import styles from "./LumenTrack.module.css";
 
-const extensions = [
+const hardware = [
   {
     name: "Anchor",
     body: "The edge C2 node that runs LUMEN at the site and starts the mesh.",
@@ -13,26 +13,20 @@ const extensions = [
     name: "Link",
     body: "Mesh relay nodes that extend the network the Anchor establishes.",
   },
-  {
-    name: "CRANE",
-    body: "A standalone utility quadcopter. It flies sensors, relay nodes, and kit into terrain and blind spots, extending LUMEN coverage where fixed sensors cannot reach.",
-    href: "/crane",
-    link: "See CRANE",
-  },
 ] as const;
 
-/** Track extensions shown only on /lumen: Anchor, Link, and CRANE. */
+/** LUMEN hardware, then a separate CRANE callout. Shown only on /lumen. */
 export function LumenTrack() {
   return (
-    <section className={styles.section} aria-labelledby="track-extensions-heading">
+    <section className={styles.section} aria-labelledby="lumen-hardware-heading">
       <div className={styles.head}>
-        <h2 id="track-extensions-heading" className="display-m">
-          Anchor, Link, and CRANE extend Track.
+        <h2 id="lumen-hardware-heading" className="display-m">
+          Anchor and Link connect the zone.
         </h2>
-        <p className="lede muted">LUMEN connects the zone. These three carry that coverage further.</p>
+        <p className="lede muted">LUMEN runs on two pieces of fixed hardware at the site.</p>
       </div>
       <ul className={styles.grid}>
-        {extensions.map((item) => (
+        {hardware.map((item) => (
           <li key={item.name} className={styles.card}>
             <h3 className={styles.name}>{item.name}</h3>
             <p className="muted">{item.body}</p>
@@ -45,6 +39,20 @@ export function LumenTrack() {
           </li>
         ))}
       </ul>
+
+      <aside className={styles.crane} aria-labelledby="crane-callout-heading">
+        <p className={`label ${styles.eyebrow}`}>Extend the zone</p>
+        <h2 id="crane-callout-heading" className="display-m">
+          CRANE
+        </h2>
+        <p className={styles.craneBody}>
+          Fixed sensors hit terrain and blind spots. CRANE is Fortress&apos;s standalone utility quadcopter. It flies sensors, relay nodes, and kit to where fixed coverage can&apos;t reach.
+        </p>
+        <Link className={styles.link} href="/crane">
+          <span className="label">Explore CRANE</span>
+          <Icon name="arrow" size={16} />
+        </Link>
+      </aside>
     </section>
   );
 }
