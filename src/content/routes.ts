@@ -7,7 +7,7 @@ import { siteUrl } from "./site";
  * Kept out of the sitemap. /launch is not a page: it redirects to /launchlunch.
  * Add a path here when a new page is marked noindex.
  */
-export const unlistedPaths = ["/launchlunch", "/launch", "/invitation"] as const;
+export const unlistedPaths = ["/launchlunch", "/launch", "/invitation", "/crane"] as const;
 
 const unlisted = new Set<string>(unlistedPaths);
 

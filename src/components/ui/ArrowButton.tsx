@@ -10,9 +10,11 @@ type Props = {
   /** Paints the chip ember; reserved for the one primary action in a view. */
   live?: boolean;
   className?: string;
+  target?: string;
+  rel?: string;
 };
 
-export function ArrowButton({ href, children, tone = "dark", live = false, className }: Props) {
+export function ArrowButton({ href, children, tone = "dark", live = false, className, target, rel }: Props) {
   const external = href.startsWith("mailto:") || href.startsWith("http");
   const cls = [styles.button, styles[tone], live ? styles.live : "", className].filter(Boolean).join(" ");
   const inner = (
@@ -24,7 +26,7 @@ export function ArrowButton({ href, children, tone = "dark", live = false, class
     </>
   );
   return external ? (
-    <a href={href} className={cls}>
+    <a href={href} className={cls} target={target} rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}>
       {inner}
     </a>
   ) : (
