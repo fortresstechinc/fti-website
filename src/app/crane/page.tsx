@@ -14,7 +14,6 @@ import { CraneSpecs } from "@/components/crane/CraneSpecs";
 export const metadata: Metadata = {
   title: absoluteTitle(craneMeta.title),
   description: craneMeta.description,
-  robots: { index: false, follow: false },
 };
 
 export default function CranePage() {

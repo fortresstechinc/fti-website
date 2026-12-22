@@ -8,6 +8,7 @@ import { ProductHero } from "@/components/product/ProductHero";
 import { InAction } from "@/components/product/InAction";
 import { CloseTheLoop, Specs } from "@/components/product/ProductSections";
 import { ProductWalkthrough } from "@/components/product/ProductWalkthrough";
+import { LumenTrack } from "@/components/lumen/LumenTrack";
 
 export const dynamicParams = false;
 
@@ -28,6 +29,7 @@ export default async function ProductPage({ params }: { params: Promise<{ produc
     <main id="main">
       <ProductHero product={product} />
       <ProductWalkthrough product={product} />
+      {product.slug === "lumen" ? <LumenTrack /> : null}
       <InAction product={product} />
       <Specs product={product} />
       <CloseTheLoop product={product} />

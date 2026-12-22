@@ -1,4 +1,4 @@
-/** CRANE preview copy. Kept out of `products` so the page stays unlisted. */
+/** CRANE copy. Kept out of `products` so /crane stays off CloseTheLoop and the shared product template. */
 
 export const craneBriefingUrl = "https://call.fortress-tech.com/discovery";
 

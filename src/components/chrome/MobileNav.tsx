@@ -4,7 +4,7 @@ import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { products } from "@/content/products";
+import { navProducts } from "@/content/nav-products";
 import { contact } from "@/content/site";
 import { Icon } from "@/components/icons";
 import { ArrowButton } from "@/components/ui/ArrowButton";
@@ -125,8 +125,8 @@ export function MobileNav({ tone = "dark" }: { tone?: "dark" | "light" }) {
         </nav>
 
         <div className={styles.products}>
-          {products.map((p) => (
-            <Link key={p.slug} href={`/${p.slug}`} className={styles.product} aria-current={pathname === `/${p.slug}` ? "page" : undefined}>
+          {navProducts.map((p) => (
+            <Link key={p.slug} href={p.href} className={styles.product} aria-current={pathname === p.href ? "page" : undefined}>
               <span className={styles.productName}>{p.name}</span>
               <span className={styles.productLine}>{p.tagline}</span>
             </Link>

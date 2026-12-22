@@ -30,7 +30,6 @@ const nextConfig: NextConfig = {
       { source: "/(media|models|illustrations|brand|icp|nav|vendor)/:path*", headers: [cache] },
       { source: "/launchlunch", headers: [noindex] },
       { source: "/invitation", headers: [noindex] },
-      { source: "/crane", headers: [noindex] },
     ];
   },
 };
